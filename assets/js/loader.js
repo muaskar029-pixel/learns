@@ -1,4 +1,4 @@
-// Loads js/learns.bundle.js?v=2 right after the DOM is ready, or sooner on a first interaction
+// Loads js/learns.bundle.js?v=3 right after the DOM is ready, or sooner on a first interaction
 // (css/fonts.css is linked non-blocking in <head>).
 (function () {
   "use strict";
@@ -17,7 +17,7 @@
     loaded = true;
     events.forEach(function (e) { removeEventListener(e, load); });
     // ponytail: fonts.css already loaded non-blocking in <head>
-    add("script", { src: new URL("learns.bundle.js?v=2", base).href });
+    add("script", { src: new URL("learns.bundle.js?v=3", base).href });
   }
 
   events.forEach(function (e) { addEventListener(e, load, { once: true, passive: true }); });

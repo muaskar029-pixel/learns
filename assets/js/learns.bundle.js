@@ -139,7 +139,7 @@ window.history.replaceState(null, "", "#" + activeKey);
 }
 };
 tabs.forEach(function (tab, index) {
-tab.addEventListener("click", function () { activateTab(tab.dataset.tab, true); });
+tab.addEventListener("click", function (e) { e.preventDefault(); activateTab(tab.dataset.tab, true); });
 tab.addEventListener("keydown", function (e) {
 if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
 e.preventDefault();
@@ -161,16 +161,16 @@ if (explorer) explorer.scrollIntoView({ behavior: "smooth" });
 }
 });
 var hash = decodeURIComponent(window.location.hash.slice(1));
-if (!hash) return;
+var target = hash && document.getElementById(hash);
+var panel = target && target.closest(".tab-panel");
+// panels ship without [hidden] so lynx / no-JS readers get all four; hide the inactive ones only now
 if (tabs.some(function (tab) { return tab.dataset.tab === hash.toLowerCase(); })) {
 activateTab(hash.toLowerCase(), false);
-return;
-}
-var target = document.getElementById(hash);
-var panel = target && target.closest(".tab-panel");
-if (panel) {
+} else if (panel) {
 activateTab(panel.id.replace("panel-", ""), false);
 target.scrollIntoView({ behavior: "smooth" });
+} else {
+activateTab(tabs[0].dataset.tab, false);
 }
 })();
 window.__rdvReady=true;if(window.__rdvQ){var q=window.__rdvQ;window.__rdvQ=null;q.click();}
